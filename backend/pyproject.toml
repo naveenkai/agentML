@@ -1,0 +1,16 @@
+# Backend tooling config (pytest + ruff). Runtime deps live in requirements.txt;
+# dev/test deps in requirements-dev.txt.
+
+[tool.pytest.ini_options]
+pythonpath = ["."]        # so tests can `from api... import`, `from agent... import`
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+exclude = ["venv", ".venv", "__pycache__"]
+
+[tool.ruff.lint]
+# Start high-signal: pyflakes (unused imports, undefined names) + syntax errors.
+# Broaden (E, W, I, ...) over time once the tree is clean.
+select = ["E9", "F"]

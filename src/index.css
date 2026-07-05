@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ─── */
+
+:root {
+  --transition-fast: 150ms;
+  --transition-normal: 250ms;
+  --transition-slow: 400ms;
+  --ease-out: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-material: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI',
+    'Roboto', 'Oxygen', 'Ubuntu', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #030712;
+  color: #f9fafb;
+}
+
+code {
+  font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', Menlo, Monaco,
+    Consolas, 'Courier New', monospace;
+}
+
+/* ─── DataFrame Tables ─── */
+
+table.dataframe,
+.dataframe table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+table.dataframe th,
+.dataframe table th {
+  background-color: #1f2937;
+  color: #d1d5db;
+  padding: 6px 12px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 1px solid #374151;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+table.dataframe td,
+.dataframe table td {
+  padding: 4px 12px;
+  color: #e5e7eb;
+  border-bottom: 1px solid #1f2937;
+}
+
+table.dataframe tr:hover td,
+.dataframe table tr:hover td {
+  background-color: #111827;
+}
+
+/* ─── Scrollbar (minimal Apple-style) ─── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(55, 65, 81, 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(75, 85, 99, 0.7);
+}
+
+/* Hide scrollbar on sidebar until hover */
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.sidebar-scroll:hover::-webkit-scrollbar-thumb {
+  background: rgba(55, 65, 81, 0.5);
+}
+
+/* ─── Selection ─── */
+
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: #fff;
+}
